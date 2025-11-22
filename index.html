@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chigiri Hyoma</title>
+<style>
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* VIDEO DE FONDO */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+  filter: brightness(0.4) saturate(2);
+}
+
+/* LOADING BAR */
+#loader-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+#loader-bar {
+  width: 0%;
+  height: 12px;
+  background: #8b0000;
+  box-shadow: 0 0 15px #8b0000;
+  transition: 0.3s;
+}
+
+#loader-text {
+  margin-top: 15px;
+  font-size: 25px;
+  color: #8b0000;
+  text-shadow: 0 0 10px #8b0000;
+}
+
+/* CONTENIDO PRINCIPAL */
+#content { opacity: 0; transition: 1s; padding: 40px 20px; }
+
+.titulo {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 25px;
+  color: #8b0000;
+  text-shadow: 0 0 15px #8b0000;
+}
+
+.marco-img {
+  width: 320px;
+  margin: 0 auto;
+  border: 6px solid #8b0000;
+  box-shadow: 0 0 25px #8b0000;
+  padding: 8px;
+}
+
+.marco-img img {
+  width: 100%;
+  display: block;
+}
+
+/* -------- FICHA CHIGIRI ÉPICA -------- */
+
+.ficha {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  background: rgba(0, 0, 0, 0.70);
+  border: 3px solid #8b0000;
+  border-radius: 20px;
+  box-shadow: 0 0 35px #8b0000, inset 0 0 25px #8b0000;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  backdrop-filter: blur(4px);
+}
+
+.ficha-title {
+  font-size: 38px;
+  color: #8b0000;
+  text-shadow: 0 0 25px #8b0000, 0 0 10px #ff1e1e;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.ficha-sub {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #ff2d2d;
+  text-shadow: 0 0 18px #ff2d2d;
+}
+
+/* NÚMEROS GLOW */
+.stat-num {
+  color: #ff1e1e;
+  font-weight: bold;
+  font-size: 28px;
+  text-shadow: 0 0 15px red, 0 0 35px #ff1e1e;
+}
+
+.line {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,0,0,0.35);
+  margin: 20px 0;
+  box-shadow: 0 0 10px #8b0000;
+}
+
+/* COLUMNAS */
+.columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.columna {
+  width: 320px;
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border: 2px solid #8b0000;
+  box-shadow: 0 0 20px #8b0000;
+  text-align: center;
+}
+
+.columna img {
+  width: 100%;
+  border: 3px solid #8b0000;
+  box-shadow: 0 0 15px #8b0000;
+}
+
+.columna h3 { color: #8b0000; margin-top: 10px; text-shadow: 0 0 12px #8b0000; }
+
+/* BOTÓN AUDIO */
+#audio-btn {
+  margin: 40px auto;
+  display: block;
+  padding: 12px 25px;
+  border: 2px solid #8b0000;
+  background: transparent;
+  color: #8b0000;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #8b0000;
+  transition: 0.3s;
+}
+
+#audio-btn:hover {
+  background: #8b0000;
+  color: #000;
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO DE FONDO -->
+<video id="bg-video" autoplay muted loop>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- LOADING -->
+<div id="loader-container">
+  <div id="loader-bar"></div>
+  <div id="loader-text">0%</div>
+</div>
+
+<div id="content">
+
+  <h1 class="titulo">CHIGIRI HYOMA</h1>
+
+  <div class="marco-img">
+    <img src="chigiri.jpg" alt="Chigiri Hyoma">
+  </div>
+
+  <button id="audio-btn">Reproducir</button>
+
+  <audio id="musica" src="I Wanna Be Yours.mp3"></audio>
+
+  <!-- ⭐ FICHA REDISEÑADA ⭐ -->
+  <div class="ficha">
+
+    <div class="ficha-title">𝄖 ｡ #BLUE LOCK PROJECT</div>
+    <div class="ficha-sub">ᯓ⚽︎ STATS ㈱꯭</div>
+
+⟢ Nombre: Hyoma Chigiri
+⟢ Edad: 17
+
+<div class="line"></div>
+
+⟬ 325 puntos a repartir — máx. 150 por stat ⟭  
+⟬ Puntos extra: 00 ⟭  
+
+<div class="line"></div>
+
+• Pase: <span class="stat-num">14</span>  
+• Tiro: <span class="stat-num">102</span>  
+• Físico: <span class="stat-num">82</span>  
+• Regate: <span class="stat-num">50</span>  
+• Defensa: <span class="stat-num">76</span>  
+• Velocidad: <span class="stat-num">120</span>  
+
+  <div class="columnas">
+    <div class="columna">
+      <img src="otoya.jpg" alt="Otoya">
+      <h3>Otoya Eita</h3>
+      <p>
+Estilo Sombrío de un Shinobi de Eita Otoya
+
+Mítico
+(Pasiva de Estilo–Velocidad)
+
+Eres un jugador de velocidad explosiva y movimientos sigilosos, con la capacidad única de infiltrarse entre líneas sin ser detectado, como un verdadero Shinobi del campo. Tu habilidad para moverte sin llamar la atención te permite colocarte estratégicamente, interceptar jugadas y romper el ritmo del rival con apariciones sorpresivas. Gracias a tu desplazamiento furtivo, tus estadísticas aumentan en +14 de velocidad y +14 en pase, convirtiéndote en un punto de apoyo ideal al momento de sumarte a la ofensiva.
+Como efecto acumulable, cada vez que venzas en un duelo tus estadísticas de pase y velocidad aumentan en +5 hasta 4 veces por partido.
+Eres capaz de ocultar tu presencia como un ninja en las sombras, ganando +10 de físico al momento de encarar a un rival.
+Además, posees +10 en defensa de forma constante, y como efecto adicional, cada vez que participes en un regate vs defensa tu defensa no podrá ser reducida por ninguna pasiva.
+A su vez, si sales victorioso de estos encuentros, reducirás -6 puntos de tu rival hasta un máximo de 2 veces en todas las estadísticas, manteniéndose ese efecto en futuros duelos frente a ti.
+Como extra, tienes +10 de tiro en representación de tu capacidad de anotar goles con tus otras cualidades, y si recibes un pase exitoso tras ganar la espalda de alguno de tus rivales sin ser detectado, aumentas +5 de tiro durante tu post.
+
+Paso Sigiloso
+
+Esta habilidad representa tu naturaleza como ninja en el campo: desapareces en el juego sin balón, volviéndote completamente impredecible incluso para usuarios con meta visión (incluido Isagi) y jugadores con consciencia espacial (incluido Rin).
+Puedes posicionarte con velocidad inhumana, alcanzando objetivos lejanos sin necesidad de entrar en ruletas de velocidad, pase o tiro.
+Cuando sorprendes al rival tras activar esta habilidad, reduce un -12% en su regate, físico, pase y tiro, afectando incluso puntos provenientes de pasivas acumuladas.
+
+Ejecución:
+
+Para activarla, debes estar sin el balón. Describe cómo te deslizas por el campo para interceptar, posicionarte o encarar por sorpresa. Si el objetivo es un usuario cuya pasiva gira en torno a la velocidad, se activará un duelo inevitable, pero el adversario verá reducida su velocidad en un -20%, salvo en el caso específico de la pasiva Velocidad de Pantera 44° de Hyoma Chigiri, la cual es inmune a esta reducción.
+Tiene un cooldown de 5 turnos.
+
+Jutsu Seductor
+
+Una técnica sorpresiva que emula el sigilo de un verdadero ninja: ejecutas una entrada repentina sin balón, robando la posesión incluso si una habilidad rival intentó sellar tu acción.
+Esta habilidad fuerza un enfrentamiento inesperado, ya sea contra un tiro, un pase con paredes o un regate, rompiendo la fluidez rival y colocando al ninja en ventaja.
+Enfrentamientos contra tiros, pases o regates se ven reducidos en -33%, mientras que cualquier otro enfrentamiento sufre una reducción del -25%.
+
+Ejecución:
+
+Para activarla, basta con redactar una acción en contra de un rival e incluir una referencia al uso de Jutsu Seductor.
+Una vez usada, entra en cooldown de 6 turnos propios.
+
+Shinobi Shot Volley
+
+Eres capaz de destruir la defensa rival con un tiro sorpresivo tras ganar sin ser visto por el enemigo. Esta habilidad explota tu cualidad de no ser detectado por la meta visión ni por la consciencia espacial.
+Una vez superas la defensa sin ser detectado, solamente necesitas recibir un pase para hacer uso de la habilidad.
+Si consigues un pase y finalizas la jugada, ganas +6 de tiro hasta 3 veces de manera acumulable y permanente en el partido.
+Si un defensor se interpone, este recibe una reducción de -18% en defensa y velocidad durante todo el partido, además de forzar duelo de tiro vs defensa.
+Si logras ganar la espalda al último jugador más atrasado en defensa, automáticamente se vuelve ruleta de gol reduciendo -7 en la ruleta del portero.
+
+Ejecución:
+
+Se activa una vez ganas la espalda de tus rivales y recibes un pase (se puede activar incluso en un post que no sea el tuyo).
+Debes mencionar Shinobi Shot Volley y especificar cómo se activa.
+Una vez utilizada, entra en un cooldown de 5 turnos.
+      </p>
+    </div>
+
+    <div class="columna">
+      <img src="zantetsu.jpg" alt="Zantetsu">
+      <h3>Zantetsu Tsurugi</h3>
+      <p>
+Velocidad explosiva de Zantetsu
+Mítico
+(Pasiva de Velocidad)
+
+Eres un jugador destacable por tu versatilidad en el campo y, por excelencia, un delantero capaz de destruir a todos tus adversarios con mucha facilidad, aunque eres un bobo, lo cual sería tu única desventaja.
+Inicialmente eres el jugador más rápido desde nacimiento, creado para estar en la cúspide de la velocidad inicial, teniendo un arranque tan veloz que muestra tu valía como delantero con +16 puntos.
+Puedes ejecutar tiros como cualquiera, y tu rango ideal es a los 16 metros del arco (aunque puedes tirar a 20).
+Tu tiro inicialmente es de +16, pero si estás en tu rango ideal este aumenta en +7 puntos.
+Dentro de tu rango ideal reduces -20 puntos en defensa cuando interceptan tus tiros; fuera de tu rango ideal reduces -15.
+Como extra, tu defensa es implacable con +26, pudiendo interceptar tiros y pases reduciendo -12 puntos en ambos.
+Tienes un físico de +16.
+
+Aceleración explosiva
+
+Esta habilidad tiene 2 fases.
+
+Primera fase:
+Desatas tu velocidad explosiva en un sprint rápido donde obligas a tu adversario a un duelo velocidad vs velocidad.
+Tu velocidad aumenta permanentemente +22 y reduces un 15% la velocidad rival.
+
+Segunda fase:
+Tras usar la primera, queda inutilizable para siempre y solo podrás usar esta fase.
+Obligas un duelo velocidad vs velocidad donde reduces un -15% de la velocidad rival.
+Siempre se convierte en duelo velocidad vs velocidad.
+
+Ejecución:
+
+Debes redactar la carrera y mencionar Aceleración explosiva.
+La primera vez usas fase 1.
+Después queda bloqueada y solo existe fase 2.
+Tiene cooldown de 3 turnos propios.
+
+Pase al Azar
+
+Habilidad que expone tu incapacidad de analizar bien las cosas.
+Lanzas un pase completamente al azar entre tus compañeros: ruleta 50/50/50.
+Si hay un jugador específico que deseas, su porcentaje pasa a 65%.
+Reduces un 15% cualquier intento de intercepción.
+Tu pase puede llegar a 36 metros sin reducción.
+
+Ejecución:
+
+Debes redactar un pase y mencionar al jugador preferido.
+Cooldown de 5 turnos.
+
+Marca Férrea
+
+Habilidad defensiva sin balón. Un aliado puede invocarte para marcar a un adversario específico y evitar que reciba o intervenga en la jugada.
+Si intenta evadirte usando velocidad, se obliga un duelo velocidad vs velocidad donde reduces -26% de la velocidad rival.
+La marca se mantiene durante la jugada hasta que concluya. Si recibes el balón, la habilidad se cancela.
+
+Ejecución:
+
+El aliado debe mencionar que usa Marca Férrea contigo. Tras terminar la jugada entra en cooldown de 6 turnos.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let loader = document.getElementById("loader-bar");
+let loaderText = document.getElementById("loader-text");
+let content = document.getElementById("content");
+let load = 0;
+let interval = setInterval(() => {
+  load++;
+  loader.style.width = load + "%";
+  loaderText.innerText = load + "%";
+  if(load >= 100){
+    clearInterval(interval);
+    document.getElementById("loader-container").style.display = "none";
+    content.style.opacity = 1;
+  }
+}, 20);
+
+// AUDIO
+const audio = document.getElementById("musica");
+const audioBtn = document.getElementById("audio-btn");
+let playing = false;
+
+audioBtn.addEventListener("click", () => {
+  if(!playing){
+    audio.play();
+    audioBtn.textContent = "Pausa";
+    playing = true;
+  } else {
+    audio.pause();
+    audioBtn.textContent = "Reproducir";
+    playing = false;
+  }
+});
+</script>
+
+</body>
+</html>
